@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — N.A.C.T.O.N.E.</title>
+  <meta name="description" content="Contact N.A.C.T.O.N.E. with general questions or inquiries.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero__eyebrow">Contact</span>
+        <h1 class="page-hero__title">Get in touch with N.A.C.T.O.N.E.</h1>
+        <p class="page-hero__lead">For new technology projects, please use the <a href="hire-us.html" style="text-decoration:underline;">Hire Us</a> form. For general questions, use the form below.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="card">
+              <h3 class="card__title">Contact details</h3>
+              <p class="text-muted" style="font-size:var(--fs-sm); margin-bottom:var(--space-4);">Official contact information will be displayed here when supplied. Until then, editable placeholders are shown.</p>
+
+              <div class="contact-info__row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg>
+                <div>
+                  <h4>Email</h4>
+                  <p id="c-email">hello@nactone.example</p>
+                </div>
+              </div>
+
+              <div class="contact-info__row mt-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l2 5v0a2 2 0 0 1-2 2A16 16 0 0 1 4 4a2 2 0 0 1 1-0z"/></svg>
+                <div>
+                  <h4>Phone</h4>
+                  <p id="c-phone">+000 000 0000</p>
+                </div>
+              </div>
+
+              <div class="contact-info__row mt-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                <div>
+                  <h4>Address</h4>
+                  <p id="c-address">Address to be added</p>
+                </div>
+              </div>
+
+              <div class="contact-info__row mt-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <div>
+                  <h4>Hours</h4>
+                  <p>Monday to Friday, 09:00 to 17:00</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card--ivory">
+              <h3 class="card__title">Project enquiries</h3>
+              <p class="text-secondary" style="font-size:var(--fs-sm);">If you would like to hire N.A.C.T.O.N.E. for a specific project, the Hire Us form lets us capture the right details upfront.</p>
+              <a class="btn btn--burgundy btn--sm mt-4" href="hire-us.html">Open Hire Us</a>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h2 style="font-size:var(--fs-h3); margin-top:0;">Send a message</h2>
+            <p class="text-muted" style="font-size:var(--fs-sm); margin-bottom:var(--space-4);">Fields marked with an asterisk (*) are required.</p>
+
+            <form id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label class="field__label" for="c-name">Full name *</label>
+                  <input class="input" id="c-name" name="name" type="text" autocomplete="name" required>
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="c-email-input">Email *</label>
+                  <input class="input" id="c-email-input" name="email" type="email" autocomplete="email" required>
+                  <span class="field__error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="c-subject">Subject *</label>
+                <input class="input" id="c-subject" name="subject" type="text" required>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="c-message">Message *</label>
+                <textarea class="textarea" id="c-message" name="message" placeholder="How can we help?" required></textarea>
+                <span class="field__error" aria-live="polite"></span>
+              </div>
+
+              <div class="alert alert--info" style="margin-bottom:var(--space-4);">
+                By submitting, you agree to our <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a>.
+              </div>
+
+              <button type="submit" class="btn btn--burgundy btn--block">Send message</button>
+            </form>
+
+            <div id="contact-success" hidden>
+              <div class="alert alert--success">
+                <strong>Message sent.</strong> Thank you for contacting N.A.C.T.O.N.E.
+              </div>
+              <p class="text-secondary mt-4" style="font-size:var(--fs-sm);">We have logged your message and will respond if a reply is needed. <a href="index.html" style="text-decoration:underline;">Return to the homepage</a>.</p>
+              <button type="button" class="btn btn--outline mt-4" id="contact-again">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="store.js"></script>
+  <script src="main.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      var content = window.NactoneStore.getContent();
+      if (content.contactEmail)   document.getElementById("c-email").textContent = content.contactEmail;
+      if (content.contactPhone)   document.getElementById("c-phone").textContent = content.contactPhone;
+      if (content.contactAddress) document.getElementById("c-address").textContent = content.contactAddress;
+
+      var form = document.getElementById("contact-form");
+      var success = document.getElementById("contact-success");
+      var again = document.getElementById("contact-again");
+      var UI = window.NactoneUI;
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ok = true;
+        ["name", "email", "subject", "message"].forEach(function (name) {
+          var el = form.elements[name];
+          if (!el) return;
+          UI.clearError(el);
+          if (!el.value.trim()) { UI.setError(el, "This field is required."); ok = false; }
+          else if (name === "email" && !UI.isEmail(el.value.trim())) { UI.setError(el, "Enter a valid email address."); ok = false; }
+        });
+        if (!ok) { UI.toast("Please fix the highlighted fields.", "error"); return; }
+
+        window.NactoneStore.addContact({
+          name: form.elements["name"].value.trim(),
+          email: form.elements["email"].value.trim(),
+          subject: form.elements["subject"].value.trim(),
+          message: form.elements["message"].value.trim()
+        });
+
+        form.hidden = true;
+        success.hidden = false;
+        UI.toast("Message sent.", "success");
+      });
+
+      again.addEventListener("click", function () {
+        form.reset();
+        form.hidden = false;
+        success.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

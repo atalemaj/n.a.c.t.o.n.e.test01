@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Management — N.A.C.T.O.N.E.</title>
+  <meta name="description" content="Secure management dashboard for N.A.C.T.O.N.E. administrators.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main id="main">
+    <div id="management-root">
+      <!-- Loading placeholder, replaced by dashboard.js -->
+      <div class="gate">
+        <div class="gate__card">
+          <div class="gate__brand">
+            <a class="brand" href="index.html" aria-label="N.A.C.T.O.N.E. home">
+              <span class="brand__mark"><img src="logo.png" alt="" width="40" height="40"></span>
+              <span class="brand__text">
+                <span class="brand__name">N.A.C.T.O.N.E.</span>
+                <span class="brand__sub">Management</span>
+              </span>
+            </a>
+          </div>
+          <p class="text-muted" style="font-size:var(--fs-sm); text-align:center;">Loading…</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="store.js"></script>
+  <script src="main.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

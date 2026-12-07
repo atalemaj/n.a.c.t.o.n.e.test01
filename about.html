@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — N.A.C.T.O.N.E.</title>
+  <meta name="description" content="N.A.C.T.O.N.E. is the National Academy of Coding, Technology and Online Network Education. About the organization, what it stands for, and the team.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero__eyebrow">About</span>
+        <h1 class="page-hero__title">National Academy of Coding, Technology and Online Network Education.</h1>
+        <p class="page-hero__lead" id="about-lead">N.A.C.T.O.N.E. brings together applied technology development, professional services and education under a single institution.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-eyebrow">What we stand for</span>
+            <h2 class="section-title">A serious institution for technology and education.</h2>
+            <p id="about-body" class="section-lead">N.A.C.T.O.N.E. stands for the National Academy of Coding, Technology and Online Network Education. The organization combines applied technology development with education, partnering with clients and learners to build durable digital products. Detailed organization background will be added through the management dashboard.</p>
+            <p class="section-lead">Where information is not yet available, this site uses clearly editable placeholders. Nothing here is invented.</p>
+          </div>
+          <div>
+            <div class="frame frame--4x3">
+              <img src="https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=1200&q=80" alt="A quiet modern interior with a long wooden table, soft daylight and minimal furniture.">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-eyebrow">Mission</span>
+            <h2 class="section-title">Mission</h2>
+            <p id="about-mission" class="section-lead">To build technology that is honest, useful and enduring, and to teach the practice of building it well.</p>
+          </div>
+          <div>
+            <ol class="values-list">
+              <li><span class="num">01</span><span><strong>Honesty over hype.</strong> No fake metrics, no invented clients, no exaggerated claims.</span></li>
+              <li><span class="num">02</span><span><strong>Durability over novelty.</strong> Choose tools and patterns that will be maintainable for years.</span></li>
+              <li><span class="num">03</span><span><strong>Education through practice.</strong> Real projects are the best curriculum.</span></li>
+              <li><span class="num">04</span><span><strong>Refined by default.</strong> Clean typography, generous whitespace, restrained motion.</span></li>
+              <li><span class="num">05</span><span><strong>Security as a baseline.</strong> Authentication, authorization and data protection are never optional.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="heading-row">
+          <div>
+            <span class="section-eyebrow">Meet the team</span>
+            <h2 class="section-title">Leadership</h2>
+          </div>
+        </div>
+        <div class="grid grid--2" id="team-grid"><!-- populated by JS --></div>
+        <p class="text-muted mt-6" style="font-size:var(--fs-sm);">Names, photos and biographies are editable from the management dashboard. Information shown here uses placeholders until the official details are supplied.</p>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="store.js"></script>
+  <script src="main.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      var content = window.NactoneStore.getContent();
+      if (content.aboutBody)   document.getElementById("about-body").textContent = content.aboutBody;
+      if (content.mission)     document.getElementById("about-mission").textContent = content.mission;
+      if (content.heroLead)    document.getElementById("about-lead").textContent = content.heroLead;
+
+      var team = window.NactoneStore.listTeam();
+      var host = document.getElementById("team-grid");
+      host.innerHTML = team.map(function (m) {
+        return (
+          '<article class="team-card">' +
+            '<div class="team-card__photo"><img src="' + escapeAttr(m.photo) + '" alt="Portrait of ' + escapeAttr(m.name) + '"></div>' +
+            '<div>' +
+              '<span class="team-card__role">' + escapeHtml(m.role) + '</span>' +
+              '<h3 class="team-card__name">' + escapeHtml(m.name) + '</h3>' +
+              '<p class="team-card__bio">' + escapeHtml(m.bio) + '</p>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+      function escapeAttr(s) { return escapeHtml(s); }
+    })();
+  </script>
+</body>
+</html>

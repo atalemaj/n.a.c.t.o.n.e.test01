@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning — N.A.C.T.O.N.E.</title>
+  <meta name="description" content="The N.A.C.T.O.N.E. Learning platform is coming soon. Courses and materials will be published here when available.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="coming-soon">
+          <span class="coming-soon__eyebrow">Learning</span>
+          <h1 class="coming-soon__title">Coming soon</h1>
+          <p class="coming-soon__text" id="learning-text">The Learning platform is in preparation. Courses, materials and announcements will be published here when available.</p>
+          <a class="btn btn--burgundy" href="register.html">Create an account to be notified</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-eyebrow">What to expect</span>
+            <h2 class="section-title">Built on the same principles as the rest of the academy.</h2>
+            <p class="section-lead">Learning at N.A.C.T.O.N.E. will be practical, project-based and taught by people who actually build. No fake curricula, no invented instructors, no inflated promises.</p>
+          </div>
+          <div>
+            <ul class="values-list">
+              <li><span class="num">01</span><span><strong>Project-based.</strong> Real builds, not toy exercises.</span></li>
+              <li><span class="num">02</span><span><strong>Honest scope.</strong> We say what is covered and what is not.</span></li>
+              <li><span class="num">03</span><span><strong>Refined materials.</strong> Clear writing, clean code samples, accessible media.</span></li>
+              <li><span class="num">04</span><span><strong>Open progression.</strong> Start where you are; advance at your own pace.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="store.js"></script>
+  <script src="main.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      var content = window.NactoneStore.getContent();
+      if (content.learningStatus) {
+        document.getElementById("learning-text").textContent = content.learningStatus;
+      }
+    })();
+  </script>
+</body>
+</html>

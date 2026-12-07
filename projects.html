@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — N.A.C.T.O.N.E.</title>
+  <meta name="description" content="Projects built and maintained by N.A.C.T.O.N.E. — completed and upcoming technology projects.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <div data-slot="header"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="page-hero__eyebrow">Projects</span>
+        <h1 class="page-hero__title">Technology projects built by N.A.C.T.O.N.E.</h1>
+        <p class="page-hero__lead">A focused selection of completed and upcoming work. Projects are managed through the dashboard and published here when ready.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input class="input" id="proj-search" type="search" placeholder="Search projects by name or category" aria-label="Search projects">
+          </div>
+          <select class="select" id="proj-filter" aria-label="Filter projects by status">
+            <option value="">All statuses</option>
+            <option value="completed">Completed</option>
+            <option value="ongoing">Ongoing</option>
+            <option value="upcoming">Upcoming</option>
+          </select>
+        </div>
+
+        <div class="grid grid--3" id="projects-grid"><!-- populated by JS --></div>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-eyebrow">Have a project?</span>
+            <h2 class="section-title">Start a project request.</h2>
+            <p class="section-lead">Tell us what you are building. We review each request and respond with next steps.</p>
+            <a class="btn btn--burgundy mt-4" href="hire-us.html">Open the Hire Us form</a>
+          </div>
+          <div>
+            <div class="frame frame--4x3">
+              <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80" alt="A small team reviewing a project plan around a table with laptops and notebooks.">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="store.js"></script>
+  <script src="main.js"></script>
+  <script src="layout.js"></script>
+  <script>
+    (function () {
+      var grid = document.getElementById("projects-grid");
+      var search = document.getElementById("proj-search");
+      var filter = document.getElementById("proj-filter");
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+      function escapeAttr(s) { return escapeHtml(s); }
+
+      function render() {
+        var q = (search.value || "").trim().toLowerCase();
+        var status = filter.value;
+        var list = window.NactoneStore.listProjects().filter(function (p) {
+          var matchesQ = !q || (p.name || "").toLowerCase().indexOf(q) > -1 || (p.category || "").toLowerCase().indexOf(q) > -1 || (p.description || "").toLowerCase().indexOf(q) > -1;
+          var matchesS = !status || (p.status || "").toLowerCase() === status;
+          return matchesQ && matchesS;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty" style="grid-column:1 / -1;">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>' +
+            '<h4>No projects yet</h4><p>Projects published from the dashboard will appear here.</p></div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (p) {
+          var statusTag;
+          switch ((p.status || "").toLowerCase()) {
+            case "completed": statusTag = '<span class="tag tag--burgundy">Completed</span>'; break;
+            case "ongoing":   statusTag = '<span class="tag tag--dark">Ongoing</span>'; break;
+            case "upcoming":  statusTag = '<span class="tag tag--stone">Upcoming</span>'; break;
+            default:          statusTag = '<span class="tag">' + escapeHtml(p.status || "Ongoing") + '</span>';
+          }
+          var img = p.image ? p.image : 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80';
+          return (
+            '<article class="project-card card card--hover">' +
+              '<div class="project-card__media"><img src="' + escapeAttr(img) + '" alt="' + escapeAttr(p.name) + '"></div>' +
+              '<div class="project-card__body">' +
+                '<div>' + statusTag + ' <span class="tag tag--stone">' + escapeHtml(p.category || "") + '</span></div>' +
+                '<h3 class="project-card__title">' + escapeHtml(p.name) + '</h3>' +
+                '<p class="project-card__desc">' + escapeHtml(p.description || "") + '</p>' +
+                '<div class="project-card__footer">' +
+                  '<span>' + escapeHtml(p.date || "") + '</span>' +
+                  (p.website ? '<a class="heading-row__action" href="' + escapeAttr(p.website) + '" target="_blank" rel="noopener">Visit website</a>' : '') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      search.addEventListener("input", render);
+      filter.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

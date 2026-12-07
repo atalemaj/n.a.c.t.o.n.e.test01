@@ -1,0 +1,87 @@
+/* ============================================================
+   N.A.C.T.O.N.E. — Design Tokens
+   National Academy of Coding, Technology and Online Network Education
+   ============================================================ */
+
+:root {
+  /* Color palette */
+  --color-black:        #000000;
+  --color-charcoal:     #242424;
+  --color-white:        #FFFFFF;
+  --color-ivory:        #F5F2EA;
+  --color-stone:        #D8D3C8;
+  --color-burgundy:     #5A1F2B;
+  --color-burgundy-700: #6F2A38;
+  --color-burgundy-050: #F4ECEE;
+
+  /* Semantic colors */
+  --bg:                  var(--color-white);
+  --bg-soft:             var(--color-ivory);
+  --bg-elevated:         var(--color-white);
+  --surface-border:      var(--color-stone);
+  --text-primary:        var(--color-black);
+  --text-secondary:      var(--color-charcoal);
+  --text-muted:          #6E6A63;
+  --accent:              var(--color-burgundy);
+  --accent-soft:         var(--color-burgundy-050);
+  --hairline:            #E7E3D8;
+
+  /* Typography */
+  --font-serif:  "Georgia", "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+  --font-sans:   -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Helvetica Neue", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+  --font-mono:   "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type scale */
+  --fs-display: 3.25rem;   /* 52 */
+  --fs-h1:      2.5rem;    /* 40 */
+  --fs-h2:      2rem;      /* 32 */
+  --fs-h3:      1.5rem;    /* 24 */
+  --fs-h4:      1.25rem;   /* 20 */
+  --fs-body:    1rem;      /* 16 */
+  --fs-sm:      0.875rem;  /* 14 */
+  --fs-xs:      0.75rem;   /* 12 */
+
+  /* Spacing scale (8pt) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-narrow: 880px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 18, 14, 0.04), 0 1px 1px rgba(20, 18, 14, 0.03);
+  --shadow-md: 0 6px 24px rgba(20, 18, 14, 0.06), 0 1px 2px rgba(20, 18, 14, 0.04);
+  --shadow-lg: 0 18px 48px rgba(20, 18, 14, 0.10), 0 2px 6px rgba(20, 18, 14, 0.04);
+
+  /* Motion */
+  --ease:        cubic-bezier(0.32, 0.72, 0.18, 1);
+  --duration:    220ms;
+
+  /* Components */
+  --nav-height: 76px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --fs-display: 2.25rem;
+    --fs-h1:      2rem;
+    --fs-h2:      1.625rem;
+    --fs-h3:      1.25rem;
+    --fs-h4:      1.125rem;
+    --space-9:    64px;
+    --space-10:   80px;
+  }
+}
